@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QMS Tips — On-chain Tip Jar on QMS Testnet</title>
+  <title>QMS Tips — On-chain Tip Jar on QMS</title>
   <style>
     :root { color-scheme: light dark; }
     * { box-sizing: border-box; }
@@ -41,7 +41,7 @@
 </head>
 <body>
   <h1 id="pageTitle">☕ QMS Tips</h1>
-  <p class="sub" id="pageSub">A simple on-chain tip jar on the QMS Testnet. Send a tip with a message — every tip is stored on-chain, forever.</p>
+  <p class="sub" id="pageSub">A simple on-chain tip jar on QMS. Send a tip with a message — every tip is stored on-chain, forever.</p>
   <p id="creatorBanner" class="hidden"></p>
 
   <div class="tabbar" role="tablist">
@@ -57,7 +57,7 @@
     <div class="card">
       <div class="row">
         <button id="connectBtn">Connect Wallet</button>
-        <button id="networkBtn" class="secondary">Switch to QMS Testnet</button>
+        <button id="networkBtn" class="secondary">Switch to QMS Network</button>
       </div>
       <p id="status">Not connected.</p>
       <p>Contract: <span id="contractAddr" class="mono">—</span><br />
@@ -87,7 +87,7 @@
       <h2>Claim your creator name</h2>
       <p class="sub">Claim a short handle (3–32 chars, lowercase letters, digits, “-”, “_”) so supporters can tip you by name — and get your own shareable tip page.</p>
       <label for="handle">Handle</label>
-      <input id="handle" type="text" maxlength="32" placeholder="e.g. marina" />
+      <input id="handle" type="text" maxlength="32" placeholder="e.g. kreator" />
       <div style="margin-top:12px"><button id="claimBtn" disabled>Claim Name</button></div>
       <p id="myPageLink" class="hidden">Your tip page: <a id="myPageUrl" href="#" target="_blank" rel="noopener"></a></p>
     </div>
@@ -113,7 +113,7 @@
   <div id="tab-swap" class="hidden">
     <div class="card">
       <h2>🔄 Swap (via QWAP)</h2>
-      <p class="sub">Swap test tokens on QWAP, the AMM DEX on QMS Testnet. Swaps run from your own wallet through the QWAP router — QMS Tips never holds your funds. Test tokens only; they have no real-world value.</p>
+      <p class="sub">Swap tokens on QWAP, the AMM DEX on QMS. Swaps run from your own wallet through the QWAP router — QMS Tips never holds your funds. Tokens on this network have no real-world value.</p>
       <label for="swapFrom">From</label>
       <select id="swapFrom">
         <option value="QMS">QMS</option>
@@ -136,7 +136,7 @@
       </div>
       <div id="swapQuote" style="margin-top:12px"></div>
       <p id="swapStatus" class="note"></p>
-      <p class="note">Tip in stablecoin? Swap USDC/USDT → QMS here, then send the QMS as a tip in the Tips tab (to a creator by name, or to the jar). QWAP router: <span class="mono">0x59Ca…1cb1</span> (Testnet 2).</p>
+      <p class="note">Tip in stablecoin? Swap USDC/USDT → QMS here, then send the QMS as a tip in the Tips tab (to a creator by name, or to the jar). QWAP router: <span class="mono">0x59Ca…1cb1</span>.</p>
     </div>
   </div>
 
@@ -145,11 +145,11 @@
     <div class="card">
       <h2>🌉 Bridge — Coming Soon</h2>
       <p><span class="pill">Not available yet</span></p>
-      <p>There is <strong>no official QMS bridge</strong> to other chains yet. QMS documents bridging as a future application category, and every testnet token today comes only from the faucet — never send real funds to the testnet.</p>
+      <p>There is <strong>no official QMS bridge</strong> to other chains yet. QMS documents bridging as a future application category, and never send real funds to this network.</p>
       <p class="sub">What this means for you:</p>
       <ul>
-        <li>QMS, USDC and USDT here are <strong>test tokens with no value</strong>. They cannot leave QMS Testnet.</li>
-        <li>There is no bridge address to use — anyone offering one for QMS testnet is not official.</li>
+        <li>QMS, USDC and USDT here are <strong>tokens with no real-world value</strong> on this network.</li>
+        <li>There is no bridge address to use — anyone offering one for QMS is not official.</li>
         <li>When an official (or audited third-party) QMS bridge launches, QMS Tips will integrate it here so creators can move value in and out.</li>
       </ul>
       <button disabled>Bridge (coming soon)</button>
@@ -161,7 +161,7 @@
   <div id="tab-prices" class="hidden">
     <div class="card">
       <h2>📈 Prices</h2>
-      <p class="sub">Major crypto prices from CoinGecko (free public API, no key) and the QMS testnet price from QWAP quotes on-chain. Prices refresh every 60 seconds.</p>
+      <p class="sub">Major crypto prices from CoinGecko (free public API, no key) and the QMS price from QWAP quotes on-chain. Prices refresh every 60 seconds.</p>
       <div class="row"><button id="pricesRefreshBtn" class="secondary">Refresh now</button><span id="pricesUpdated" class="note"></span></div>
       <p id="cgError" class="err hidden"></p>
       <table id="cgTable">
@@ -170,8 +170,8 @@
       </table>
     </div>
     <div class="card">
-      <h2>QMS testnet price (via QWAP)</h2>
-      <p class="sub">Quoted from the QWAP pools on-chain. This is a <strong>testnet price, not a market price</strong> — test QMS has no real-world value.</p>
+      <h2>QMS price (via QWAP)</h2>
+      <p class="sub">Quoted from the QWAP pools on-chain. This is an <strong>indicative quote, not a market price</strong> — QMS on this network has no real-world value.</p>
       <p id="qmsPrice">Loading…</p>
       <p class="note">1 QMS ≈ <span id="qmsUsdc">—</span> USDC (test) · 1 QMS ≈ <span id="qmsUsdt">—</span> USDT (test) · 1 USDC ≈ <span id="usdcQms">—</span> QMS</p>
     </div>
@@ -186,7 +186,7 @@
     let creatorName = new URLSearchParams(window.location.search).get("creator") || "";
     let creatorAddress = null; // resolved wallet for ?creator=
     let lbDays = 7; // leaderboard period filter
-    let qmsUsd = null; // QMS testnet price in USD (via QWAP USDC quote)
+    let qmsUsd = null; // QMS quoted price in USD (via QWAP USDC quote)
     let pricesTimer = null;
 
     // 1 Yap per 0.1 QMS (matches TipJar.YAP_UNIT). Integer division.
@@ -264,9 +264,12 @@
         $("tipBtn").disabled = false;
         $("claimBtn").disabled = false;
         $("swapBtn").disabled = false;
-        if (account.toLowerCase() === QMS_TIPS.owner.toLowerCase()) {
-          $("withdrawBtn").classList.remove("hidden");
-        }
+        try {
+          const contractOwner = await contract.owner();
+          if (account.toLowerCase() === contractOwner.toLowerCase()) {
+            $("withdrawBtn").classList.remove("hidden");
+          }
+        } catch (e) { /* owner check is best-effort */ }
         await refresh();
       } catch (err) {
         setStatus("Connection failed: " + (err.message || err), "err");
@@ -298,7 +301,7 @@
         }
         creatorAddress = addr;
         $("pageTitle").textContent = "☕ Tip @" + creatorName;
-        $("pageSub").textContent = "Support @" + creatorName + " on the QMS Testnet. Every tip is stored on-chain.";
+        $("pageSub").textContent = "Support @" + creatorName + " on QMS. Every tip is stored on-chain.";
         $("tipHeading").textContent = "Tip @" + creatorName;
         const banner = $("creatorBanner");
         banner.classList.remove("hidden");
@@ -568,7 +571,7 @@
         $("qmsUsdc").textContent = pUsdc.toFixed(6);
         $("qmsUsdt").textContent = pUsdt.toFixed(6);
         $("usdcQms").textContent = pFromUsdc.toFixed(4);
-        $("qmsPrice").innerHTML = "1 QMS ≈ <strong>" + fmtUsd(pUsdc) + "</strong> (USDC pool) / <strong>" + fmtUsd(pUsdt) + "</strong> (USDT pool) — testnet estimate, not a market price.";
+        $("qmsPrice").innerHTML = "1 QMS ≈ <strong>" + fmtUsd(pUsdc) + "</strong> (USDC pool) / <strong>" + fmtUsd(pUsdt) + "</strong> (USDT pool) — indicative estimate, not a market price.";
         updateTipUsd();
       } catch (err) {
         $("qmsPrice").textContent = "QWAP quote unavailable right now: " + (err.message || err);
@@ -579,8 +582,8 @@
       const el = $("tipUsd");
       const amount = Number($("amount").value);
       if (!amount || amount <= 0) { el.textContent = ""; return; }
-      if (qmsUsd === null) { el.textContent = "≈ $… (loading testnet price)"; return; }
-      el.textContent = "≈ " + fmtUsd(amount * qmsUsd) + " (testnet estimate via QWAP — test tokens have no real value)";
+      if (qmsUsd === null) { el.textContent = "≈ $… (loading quoted price)"; return; }
+      el.textContent = "≈ " + fmtUsd(amount * qmsUsd) + " (indicative estimate via QWAP — tokens here have no real-world value)";
     }
 
     async function loadPrices() {
@@ -617,7 +620,7 @@
     $("connectBtn").addEventListener("click", connect);
     $("networkBtn").addEventListener("click", async () => {
       if (!window.ethereum) { setStatus("MetaMask not detected.", "err"); return; }
-      try { await ensureQmsNetwork(); setStatus("Network set to QMS Testnet.", "ok"); }
+      try { await ensureQmsNetwork(); setStatus("Network set to QMS Network.", "ok"); }
       catch (err) { setStatus("Network switch failed: " + (err.message || err), "err"); }
     });
     $("tipBtn").addEventListener("click", sendTip);
