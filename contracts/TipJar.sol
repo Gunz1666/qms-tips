@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 /// @title QMS Tips — TipJar
-/// @notice A simple on-chain tip jar for the QMS Testnet (Payments category),
+/// @notice A simple on-chain tip jar for the QMS network (Payments category),
 ///         with Kaito-style InfoFi on top: Yap points, leaderboard stats and
 ///         mindshare computed from real tips (real money, not likes).
 /// @dev Self-contained, no external dependencies.
@@ -12,9 +12,9 @@ pragma solidity ^0.8.20;
 ///
 ///      Creator names (inspired by the naming-system trend among QMS Builder
 ///      Program Cohort 1 teams): anyone can claim a short, unique handle
-///      (e.g. "marina") that maps to their wallet. Supporters can then tip
+///      (e.g. "kreator") that maps to their wallet. Supporters can then tip
 ///      by name instead of pasting a raw address, and every creator gets a
-///      shareable public tip page in the frontend (?creator=marina).
+///      shareable public tip page in the frontend (?creator=kreator).
 ///      Tips still settle into the one jar balance; each tip records its
 ///      intended recipient so creator pages can filter their own tips.
 ///
@@ -112,7 +112,7 @@ contract TipJar {
     }
 
     /// @notice Send a tip to a creator by handle, with an optional message.
-    /// @param name The creator's registered handle (e.g. "marina").
+    /// @param name The creator's registered handle (e.g. "kreator").
     /// @param message A short message for the creator (may be empty).
     function tipCreator(string calldata name, string calldata message)
         external
@@ -127,7 +127,7 @@ contract TipJar {
     /// @notice Claim a unique creator handle, or change your existing one.
     /// @dev Handles are 3-32 chars: lowercase letters, digits, "-" and "_",
     ///      starting with a letter. Your old handle (if any) is freed.
-    /// @param name The handle to claim (e.g. "marina").
+    /// @param name The handle to claim (e.g. "kreator").
     function registerCreator(string calldata name) external {
         require(_isValidName(name), "TipJar: invalid handle");
         require(creatorOf[name] == address(0), "TipJar: handle taken");
