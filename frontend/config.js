@@ -2,16 +2,12 @@
 // contractAddress is filled in automatically by scripts/deploy.js after deployment.
 // Until then it stays "TO_BE_DEPLOYED" and the page shows "Not deployed yet".
 const QMS_TIPS = {
-  networkName: "QMS Testnet",
+  networkName: "QMS Network",
   chainId: 19480,
   rpcUrl: "https://rpc.testnet.qms.finance",
   explorer: "https://testnet.qmsscan.io",
-  // Contract owner / deployer (Jonweek's wallet, public address only).
-  owner: "0x9C6b0A226BE7c50D2251C8F6E1B300bA39E4Fe2B",
   contractAddress: "0x98a7EcC659c3082F25D79411d2c548220f630365", // Deployed 9 Dec 2026 22:26 WIB, TX 0x953d47d37e91b8be84f5d363c5920e4d77adf6eff131daea556610f407e52f28
-  // QWAP — AMM DEX on QMS Testnet 2 (Uniswap V2 style). Verified via RPC.
-  // Do NOT use the old Testnet 1 router (0x93AF...) — obsolete since the
-  // 2 Dec 2026 reset. Note: this router does NOT expose WETH() (the call
+  // QWAP — AMM DEX on QMS (Uniswap V2 style). Verified via RPC.
   // reverts); WQMS is hardcoded below instead.
   qwap: {
     router: "0x59Ca63b6C1e0B42377edB27d93AA9c1a211f1cb1",
