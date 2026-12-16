@@ -1,4 +1,4 @@
-// QMS Tips — deploy script (ethers v6, QMS Testnet).
+// QMS Tips — deploy script (ethers v6, QMS network).
 //
 // Usage:
 //   node scripts/deploy.js --dry-run     # compile check + RPC check + gas
@@ -7,9 +7,8 @@
 //                                        # to sign: set DEPLOYER_PRIVATE_KEY
 //                                        # in the environment (never commit it).
 //
-// The deployer is Jonweek's wallet 0x9C6b0A226BE7c50D2251C8F6E1B300bA39E4Fe2B.
-// Its private key is held by Jonweek himself. This script never writes a
-// private key to disk; it only reads it from the environment when deploying.
+// The deployer address comes from DEPLOYER_ADDRESS and the signing key
+// from the environment; neither is stored in this project.
 
 const fs = require("fs");
 const path = require("path");
@@ -42,9 +41,15 @@ async function main() {
   console.log(`Latest block: ${await provider.getBlockNumber()}`);
 
   const deployerAddress = config.deployer;
-  const balance = await provider.getBalance(deployerAddress);
-  console.log(`Deployer: ${deployerAddress}`);
-  console.log(`Balance : ${ethers.formatEther(balance)} QMS`);
+  const balance = deployerAddress
+    ? await provider.getBalance(deployerAddress)
+    : 0n;
+  if (deployerAddress) {
+    console.log(`Deployer: ${deployerAddress}`);
+    console.log(`Balance : ${ethers.formatEther(balance)} QMS`);
+  } else {
+    console.log("Deployer: set DEPLOYER_ADDRESS to check balance and sign.");
+  }
 
   const factory = new ethers.ContractFactory(
     artifact.abi,
@@ -54,7 +59,7 @@ async function main() {
   const deployTx = await factory.getDeployTransaction();
   const gasEstimate = await provider.estimateGas({
     ...deployTx,
-    from: deployerAddress,
+    from: deployerAddress || ethers.ZeroAddress,
   });
   const feeData = await provider.getFeeData();
   const gasPrice = feeData.gasPrice ?? 0n;
@@ -62,11 +67,8 @@ async function main() {
   console.log(`Deploy gas estimate: ${gasEstimate} units`);
   console.log(`Estimated cost     : ${ethers.formatEther(estCost)} QMS`);
 
-  if (balance < estCost) {
-    console.error(
-      "Insufficient balance for deployment. Fund the deployer address " +
-        "from the QMS faucet (https://faucet.testnet.qms.finance/) first."
-    );
+  if (deployerAddress && balance < estCost) {
+    console.error("Insufficient balance for deployment.");
     process.exit(1);
   }
 
@@ -80,12 +82,15 @@ async function main() {
   const privateKey = process.env.DEPLOYER_PRIVATE_KEY;
   if (!privateKey) {
     console.error(
-      "DEPLOYER_PRIVATE_KEY is not set. The deployer must sign the " +
-        "deployment with Jonweek's wallet. Export it in the environment and retry."
+      "DEPLOYER_PRIVATE_KEY is not set. Export it in the environment and retry."
     );
     process.exit(1);
   }
   const signer = new ethers.Wallet(privateKey, provider);
+  if (!deployerAddress) {
+    console.error("DEPLOYER_ADDRESS is not set. Export it in the environment and retry.");
+    process.exit(1);
+  }
   if (signer.address.toLowerCase() !== deployerAddress.toLowerCase()) {
     console.error(
       `Key mismatch: signer is ${signer.address}, expected ${deployerAddress}.`
