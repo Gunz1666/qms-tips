@@ -20,6 +20,12 @@ It also trades: a **Swap** tab (QWAP AMM), an honest **Bridge** tab
 
 Built for the **QMS Builder Program, Cohort 2** (Payments category).
 
+## Features
+
+- Creator tip pages: claim a short handle and share a public tip page.
+- On-chain tips with messages, Yap points, leaderboard, and mindshare.
+- Swap, Bridge, and Prices tabs in the frontend.
+
 ## Status
 
 **Deployed on the QMS network — 9 Dec 2026.**
@@ -303,6 +309,29 @@ community and apply the learnings to the Builder Program application.
 - Publish results (creators onboarded, tips sent, Yaps issued, swaps
   made) and present them to the QMS core team through the Builder Program.
 
+
+## Quick start
+
+To run the frontend locally, serve the static `frontend/` folder with any static file server, for example:
+
+```bash
+npx serve frontend
+# or: python3 -m http.server 8000 --directory frontend
+```
+
+Then open the printed local address in your browser and connect a wallet on the QMS network (Chain ID 19480).
+
+To compile the contract locally:
+
+```bash
+npm install
+node scripts/compile.js
+```
+
+## Contributing
+
+Contributions are welcome — especially small, focused improvements from new contributors. Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the simple steps to fork, branch, make your change, and open a pull request.
+
 ## License
 
-MIT.
+MIT License — see [LICENSE](LICENSE) for details.
