@@ -19,7 +19,7 @@ Thanks for your interest in QMS Tips! Contributions of all sizes are welcome —
 
 ```bash
 npm install
-node scripts/compile.js   # compile the contract
+npm run compile   # compile the contract
 npx serve frontend        # run the frontend locally
 ```
 
@@ -30,7 +30,7 @@ Then open the printed local address and connect a wallet on the QMS network (Cha
 - Keep changes small and focused on one thing.
 - Do not change contract behavior unless it was discussed in an issue first.
 - Match the style of the surrounding code and docs.
-- Run `node scripts/compile.js` again before submitting to make sure the contract still compiles.
+- Run `npm run compile` again before submitting to make sure the contract still compiles.
 
 ## Opening a pull request
 
